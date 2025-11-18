@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Sneakers | Featured Collection</title>
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #ff4757;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f5f6fa;
+            --gray: #2f3542;
+            --gray-light: #747d8c;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #ff2e43;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 15px auto;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--darker);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Featured Grid Section */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(200px, auto);
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .grid-item {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--light);
+        }
+
+        .item-info h3 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .item-info p {
+            font-size: 14px;
+            color: var(--gray-light);
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 10px;
+        }
+
+        /* Grid item sizing */
+        .item-1 {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .item-2 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .item-3 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .item-4 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .item-5 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .item-6 {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .item-7 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .item-8 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            margin-bottom: 40px;
+        }
+
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: var(--gray);
+            color: var(--light);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            background-color: var(--gray);
+            color: var(--light);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--gray-light);
+        }
+
+        .search-bar button {
+            border-radius: 0 4px 4px 0;
+            padding: 0 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gray);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--gray);
+            color: var(--gray-light);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .featured-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .item-1 {
+                grid-column: span 2;
+            }
+            
+            .item-6 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-icons {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .featured-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .item-1, .item-6 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .item-1, .item-6 {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Nexus<span>Sneakers</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="feature.html">Featured</a></li>
+                    <li><a href="about_us.html">About</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-shopping-bag"></i>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Featured Section -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Collection</h2>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-options">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="nike">Nike</button>
+                    <button class="filter-btn" data-filter="adidas">Adidas</button>
+                    <button class="filter-btn" data-filter="jordan">Jordan</button>
+                    <button class="filter-btn" data-filter="new-balance">New Balance</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search sneakers...">
+                    <button class="btn">Search</button>
+                </div>
+            </div>
+            
+            <!-- Grid Layout -->
+            <div class="featured-grid">
+                <!-- Item 1 -->
+                <div class="grid-item item-1" data-category="nike">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Air Max 270">
+                    <div class="item-info">
+                        <h3>Nike Air Max 270</h3>
+                        <p>Revolutionary cushioning with a modern design</p>
+                        <div class="item-price">$150</div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="grid-item item-2" data-category="adidas">
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Adidas Ultraboost 21">
+                    <div class="item-info">
+                        <h3>Adidas Ultraboost 21</h3>
+                        <p>Maximum energy return</p>
+                        <div class="item-price">$180</div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="grid-item item-3" data-category="jordan">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jordan 1 Retro High">
+                    <div class="item-info">
+                        <h3>Jordan 1 Retro High</h3>
+                        <p>Classic basketball heritage</p>
+                        <div class="item-price">$170</div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="grid-item item-4" data-category="new-balance">
+                    <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="New Balance 990v5">
+                    <div class="item-info">
+                        <h3>New Balance 990v5</h3>
+                        <p>Premium craftsmanship</p>
+                        <div class="item-price">$175</div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="grid-item item-5" data-category="nike">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Dunk Low">
+                    <div class="item-info">
+                        <h3>Nike Dunk Low</h3>
+                        <p>Skateboarding heritage</p>
+                        <div class="item-price">$110</div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="grid-item item-6" data-category="adidas">
+                    <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Adidas NMD_R1">
+                    <div class="item-info">
+                        <h3>Adidas NMD_R1</h3>
+                        <p>Modern style meets comfort</p>
+                        <div class="item-price">$130</div>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="grid-item item-7" data-category="jordan">
+                    <img src="https://images.unsplash.com/photo-1612902376491-7a8a99b424e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jordan 4 Retro">
+                    <div class="item-info">
+                        <h3>Jordan 4 Retro</h3>
+                        <p>Iconic design with modern comfort</p>
+                        <div class="item-price">$200</div>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="grid-item item-8" data-category="new-balance">
+                    <img src="https://images.unsplash.com/photo-1542280756-74b2f55e73ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="New Balance 550">
+                    <div class="item-info">
+                        <h3>New Balance 550</h3>
+                        <p>Vintage basketball style</p>
+                        <div class="item-price">$120</div>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-grid">
+                <!-- Item 1 -->
+                <div class="grid-item item-1" data-category="nike">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Air Max 270">
+                    <div class="item-info">
+                        <h3>Nike Air Max 270</h3>
+                        <p>Revolutionary cushioning with a modern design</p>
+                        <div class="item-price">$150</div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="grid-item item-2" data-category="adidas">
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Adidas Ultraboost 21">
+                    <div class="item-info">
+                        <h3>Adidas Ultraboost 21</h3>
+                        <p>Maximum energy return</p>
+                        <div class="item-price">$180</div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="grid-item item-3" data-category="jordan">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jordan 1 Retro High">
+                    <div class="item-info">
+                        <h3>Jordan 1 Retro High</h3>
+                        <p>Classic basketball heritage</p>
+                        <div class="item-price">$170</div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="grid-item item-4" data-category="new-balance">
+                    <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="New Balance 990v5">
+                    <div class="item-info">
+                        <h3>New Balance 990v5</h3>
+                        <p>Premium craftsmanship</p>
+                        <div class="item-price">$175</div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="grid-item item-5" data-category="nike">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Dunk Low">
+                    <div class="item-info">
+                        <h3>Nike Dunk Low</h3>
+                        <p>Skateboarding heritage</p>
+                        <div class="item-price">$110</div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="grid-item item-6" data-category="adidas">
+                    <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Adidas NMD_R1">
+                    <div class="item-info">
+                        <h3>Adidas NMD_R1</h3>
+                        <p>Modern style meets comfort</p>
+                        <div class="item-price">$130</div>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="grid-item item-7" data-category="jordan">
+                    <img src="https://images.unsplash.com/photo-1612902376491-7a8a99b424e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jordan 4 Retro">
+                    <div class="item-info">
+                        <h3>Jordan 4 Retro</h3>
+                        <p>Iconic design with modern comfort</p>
+                        <div class="item-price">$200</div>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="grid-item item-8" data-category="new-balance">
+                    <img src="https://images.unsplash.com/photo-1542280756-74b2f55e73ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="New Balance 550">
+                    <div class="item-info">
+                        <h3>New Balance 550</h3>
+                        <p>Vintage basketball style</p>
+                        <div class="item-price">$120</div>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-grid">
+                <!-- Item 1 -->
+                <div class="grid-item item-1" data-category="nike">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Air Max 270">
+                    <div class="item-info">
+                        <h3>Nike Air Max 270</h3>
+                        <p>Revolutionary cushioning with a modern design</p>
+                        <div class="item-price">$150</div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="grid-item item-2" data-category="adidas">
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Adidas Ultraboost 21">
+                    <div class="item-info">
+                        <h3>Adidas Ultraboost 21</h3>
+                        <p>Maximum energy return</p>
+                        <div class="item-price">$180</div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="grid-item item-3" data-category="jordan">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jordan 1 Retro High">
+                    <div class="item-info">
+                        <h3>Jordan 1 Retro High</h3>
+                        <p>Classic basketball heritage</p>
+                        <div class="item-price">$170</div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="grid-item item-4" data-category="new-balance">
+                    <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="New Balance 990v5">
+                    <div class="item-info">
+                        <h3>New Balance 990v5</h3>
+                        <p>Premium craftsmanship</p>
+                        <div class="item-price">$175</div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="grid-item item-5" data-category="nike">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Dunk Low">
+                    <div class="item-info">
+                        <h3>Nike Dunk Low</h3>
+                        <p>Skateboarding heritage</p>
+                        <div class="item-price">$110</div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="grid-item item-6" data-category="adidas">
+                    <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Adidas NMD_R1">
+                    <div class="item-info">
+                        <h3>Adidas NMD_R1</h3>
+                        <p>Modern style meets comfort</p>
+                        <div class="item-price">$130</div>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="grid-item item-7" data-category="jordan">
+                    <img src="https://images.unsplash.com/photo-1612902376491-7a8a99b424e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jordan 4 Retro">
+                    <div class="item-info">
+                        <h3>Jordan 4 Retro</h3>
+                        <p>Iconic design with modern comfort</p>
+                        <div class="item-price">$200</div>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="grid-item item-8" data-category="new-balance">
+                    <img src="https://images.unsplash.com/photo-1542280756-74b2f55e73ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="New Balance 550">
+                    <div class="item-info">
+                        <h3>New Balance 550</h3>
+                        <p>Vintage basketball style</p>
+                        <div class="item-price">$120</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Nexus Sneakers</h3>
+                    <p>Your premier destination for premium footwear and exclusive sneaker releases.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">All Sneakers</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Sale</a></li>
+                        <li><a href="#">Limited Edition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Customer Service</a></li>
+                        <li><a href="#">Shipping Information</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Sneaker Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@nexussneakers.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Nexus Sneakers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const gridItems = document.querySelectorAll('.grid-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                gridItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-bar input');
+        const searchButton = document.querySelector('.search-bar button');
+
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            gridItems.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const description = item.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Mobile menu toggle (placeholder functionality)
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            alert('Mobile menu would open here');
+        });
+    </script>
+</body>
+</html>
